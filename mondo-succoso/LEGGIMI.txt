@@ -1,0 +1,61 @@
+MONDO SUCCOSO - lenzi thread notifyAll
+======================================
+
+CARTELLE
+--------
+sito/                  il sito da pubblicare
+  index.html           la pagina
+  css/stile.css        l'aspetto
+  js/config.js         prezzi, tempi e soglie del gioco (si cambiano qui)
+  js/gioco.js          punti, clic, pulsanti in alto, Blud, finale
+  js/negozi.js         negozio immagini, video, distributore, snack, panico
+  js/musica.js         negozio OST
+  js/rimbalzi.js       i personaggi che rimbalzano
+  img/                 immagini ottimizzate (personaggi/ e snack/)
+  audio/               musica/ ed effetti/
+  video/               il video e la sua anteprima
+archivio/codice/       le vecchie versioni .php
+archivio/immagini-originali/   le immagini com'erano
+note/                  le idee per il sito
+privato/               dati di accesso: NON CARICARE MAI ONLINE
+
+
+PROVARE IL SITO SUL PC
+----------------------
+Il progetto è diviso in due zip (1-di-2 e 2-di-2, quello con l'audio).
+Estraili ENTRAMBI nello stesso posto e unisci le due cartelle
+"mondo-succoso". Poi apri sito/index.html con il browser. Non serve PHP.
+
+
+CARICARE IL SITO
+----------------
+1. In js/config.js controlla che ci sia  const PROVA = false;
+2. Sul server, dentro htdocs, elimina index.php e i vecchi file del sito
+   (fanne prima una copia).
+3. Carica in htdocs il CONTENUTO di sito/ (index.html e le cartelle),
+   non la cartella "sito" stessa.
+4. Se vedi ancora la versione vecchia, ricarica con Ctrl+F5.
+
+
+MODALITA' DI PROVA
+------------------
+In js/config.js metti  const PROVA = true;  per avere costi bassi
+(sostituisce il vecchio file "PerTesting"; ora include tutte le 10 OST,
+a 500 punti). Rimetti false prima di caricare.
+
+
+COSA CAMBIA RISPETTO A PRIMA
+----------------------------
+- Video: la scritta diceva 4000 punti ma ne toglieva 3000. Ora mostra 3000.
+  Se il prezzo giusto era 4000, cambia costoVideo in js/config.js.
+- Il pulsante per sbloccare il video si accende quando hai abbastanza punti.
+- Schermi piccoli: i pannelli si rimpiccioliscono; il video non finisce più
+  sotto i pulsanti o fuori schermo e il panico non copre il personaggio.
+- Blud: cambiando immagine durante la trasformazione non resta più la
+  scritta "x3", e alla fine non torna l'immagine di Blud.
+- Lo snack conta il tempo reale.
+- Video e musica si scaricano solo quando servono.
+- L'avviso dopo aver scelto un'immagine mostra il nome del file ".webp".
+- L'audio è stato ricompresso a 128 kbps e la traccia audio del video, che
+  era muta, è stata tolta. Gli mp3 originali NON sono in questo zip:
+  conserva le tue copie.

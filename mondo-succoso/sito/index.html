@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>lenzi thread notifyAll</title>
+<link rel="stylesheet" href="css/stile.css">
+<script src="js/config.js" defer></script>
+<script src="js/rimbalzi.js" defer></script>
+<script src="js/gioco.js" defer></script>
+<script src="js/musica.js" defer></script>
+<script src="js/negozi.js" defer></script>
+</head>
+<body>
+
+<!-- NEGOZIO IMMAGINI -->
+<div id="negozio" class="pannello">
+    <h2>Negozio Immagini</h2>
+    <div class="scorrimento">
+        <button id="precedente">&lt;</button>
+        <img id="anteprima" src="img/personaggi/foto.webp" alt="Immagine">
+        <button id="successiva">&gt;</button>
+    </div>
+    <button id="seleziona">Seleziona</button>
+    <span id="costoImmagine">MainThread</span>
+</div>
+
+<!-- BARRA PUNTI -->
+<div id="punteggio" class="pannello">
+    <div id="barraPunti">Punti: 0</div>
+    <div id="moltiplicatore" hidden></div>
+</div>
+
+<!-- PULSANTI IN ALTO -->
+<div id="pulsanti" class="pannello">
+    <div class="tasto" id="orchestratore">Orchestratore</div>
+    <div class="tasto" id="pisolino">Fai un pisolino</div>
+    <div class="tasto" id="notify">Notify All</div>
+    <div class="tasto" id="wait">Wait</div>
+    <div class="tasto" id="metodo" hidden>Metodo di noi altri</div>
+</div>
+
+<!-- NEGOZIO OST -->
+<div id="negozioOst" class="pannello" hidden>
+    <div class="titolo">🎵 NEGOZIO OST 🎵</div>
+    <div class="riga">
+        <span>🎚️ MUSICA</span>
+        <div id="interruttore"></div>
+    </div>
+    <div class="riga">
+        <span class="etichetta">🔊 Volume</span>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.5">
+    </div>
+    <div id="listaOst"></div>
+</div>
+
+<!-- VIDEO -->
+<div id="video" class="pannello bloccato">
+    <div class="lucchetto" id="lucchettoVideo">
+        <div class="icona">🔒</div>
+        <button id="sbloccaVideo"></button>
+    </div>
+    <video id="filmato" loop muted playsinline preload="none" poster="video/anteprima.webp" src="video/gameplay.mp4"></video>
+</div>
+
+<!-- DISTRIBUTORE -->
+<div id="distributore" class="pannello bloccato">
+    <div class="lucchetto" id="lucchettoDistributore">
+        <div class="icona">🔒</div>
+        <button id="sbloccaDistributore"></button>
+    </div>
+    <img src="img/VendingKismet.webp" width="1000" height="525" alt="Vending Machine">
+    <button id="compraSnack" hidden></button>
+</div>
+
+<!-- SNACK ATTIVO -->
+<div id="snack" class="pannello" hidden>
+    <div class="titolo">🍬 SNACK ATTIVO 🍬</div>
+    <div class="contenuto">
+        <img id="immagineSnack" alt="Snack Attivo">
+        <div>
+            <div id="tempoSnack"></div>
+            <div class="etichetta">tempo rimanente</div>
+        </div>
+    </div>
+</div>
+
+<!-- PULSANTE PANICO -->
+<div id="panico" class="pannello">
+    <div class="base">
+        <button id="pulsantePanico" disabled>🚨 PANICO 🚨</button>
+        <div class="lucchetto" id="lucchettoPanico">
+            <div class="icona">🔒</div>
+            <button id="sbloccaPanico"></button>
+        </div>
+    </div>
+    <div id="attenzione" hidden>⚠️ ATTENZIONE ⚠️</div>
+</div>
+
+<!-- AREA DI GIOCO -->
+<div id="area">
+    <h1>lenzi thread notifyAll</h1>
+    <div id="marco"></div>
+    <div id="contatore">0 clic</div>
+</div>
+
+<canvas id="rimbalzi"></canvas>
+
+<button id="speciale" hidden>Cambio di passo - estremo disappunto e delusione</button>
+
+<a id="banner" href="https://github.com/kismet" target="_blank" rel="noopener" hidden>
+    <div>🍆 HAI IL THREAD TROPPO PICCOLO? 🔥 VUOI SCHIACCIARE LA TUA CONCORRENZA? 💾 CON QUESTO METODO AUMENTERAI IL TUO THREAD DI 20 CENTIMETRI! 💦 SCOPRI IL METODO SEGRETO CHE HA SCONVOLTO I PROGRAMMATORI!
+    🔞 CENTINAIA DI SVILUPPATORI LO STANNO GIÀ USANDO! NON RIMANERE INDIETRO, INGRANDISCI IL TUO CODICE ORA!
+    🍆 REPO DI KISMET – CLICCA ORA PER UN ESPERIENZA MAI VISTA! 🔞 SOLO PER MAGGIORENNI DIGITALI!
+    💾 OTTIENI PRESTAZIONI MAI VISTE PRIMA! KISMET È LA SOLUZIONE DEFINITIVA! 💦</div>
+</a>
+
+<div id="vignetta"></div>
+
+</body>
+</html>
